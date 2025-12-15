@@ -217,19 +217,19 @@
         }
 
         /* --- תיקון 3: מגן דוד הופך לסגול במובייל --- */
+        /* --- תיקון סופי לאייקון מגן דוד --- */
         .section-title::before {
             content: '✡';
             font-size: 1.5rem;
-            color: var(--primary-color) !important; /* הוספת !important */
+            
+            /* הטריק: הטקסט שקוף, הצל בצבע זהב */
+            color: transparent !important;
+            text-shadow: 0 0 0 var(--primary-color);
+            
             order: 10;
             margin-top: -24px;
             background-color: var(--stone-light);
             padding: 0 10px;
-            
-            /* טריקים למניעת הפיכה לאימוג'י במובייל */
-            font-family: 'Heebo', sans-serif; 
-            font-variant-emoji: text;
-            -webkit-text-fill-color: var(--primary-color);
         }
 
         /* --- אנימציות --- */
@@ -630,7 +630,7 @@
 
     <footer>
         <div class="container" style="text-align: center; padding: 30px; opacity: 0.8; font-size: 0.9rem; border-top: 1px solid rgba(0,0,0,0.1);">
-            <p>&copy; 2024 עמותת בית הכנסת שמעה | נבנה ועוצב ע"י מענדי טירנואר </p>
+            <p>&copy; 2025 עמותת בית הכנסת שמעה | נבנה ועוצב ע"י מענדי טירנואר </p>
         </div>
     </footer>
 
