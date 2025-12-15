@@ -9,16 +9,16 @@
     <style>
         /* --- משתנים ועיצוב בסיסי --- */
         :root {
-            --primary-color: #C5A059; /* זהב ירושלמי עתיק (פחות צהוב, יותר אבן) */
+            --primary-color: #C5A059; /* זהב ירושלמי עתיק */
             --primary-dark: #8C7335;
             --secondary-color: #4A3B32; /* חום אדמה עמוק */
             --text-color: #3E2723; 
             
-            --stone-light: #FDFBF7; /* גוון אבן בהיר */
-            --stone-dark: #F2E8D5;  /* גוון אבן כהה */
-            --border-gold: #D4AF37;
+            /* תיקון 4: הכהיית רקע האבן */
+            --stone-light: #F6F2E6; /* מעט כהה יותר מהקודם */
+            --stone-shadow: #EBE0D0; /* גוון להצללות */
             
-            --cta-color: #D35400; /* כתום חימר שרוף - בולט אבל טבעי */
+            --cta-color: #D35400; 
         }
 
         body {
@@ -29,15 +29,17 @@
             line-height: 1.6;
             background-color: var(--stone-light);
             
-            /* --- אפקט אבן ירושלמית (CSS Pattern) --- */
-            /* דוגמה גיאומטרית עדינה שמזכירה סיתות אבנים */
+            /* --- תיקון 4: אפקט אבן ירושלמית משופר (יותר עומק) --- */
             background-image: 
-                linear-gradient(335deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px),
-                linear-gradient(335deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px);
-            background-size: 58px 58px;
-            background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+                /* שכבת וינייט עדינה לעומק */
+                radial-gradient(circle at center, transparent 50%, rgba(74, 59, 50, 0.05) 100%),
+                /* חיזוק הדוגמה הגיאומטרית (שקיפות 0.1 במקום 0.05) */
+                linear-gradient(335deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
+                linear-gradient(155deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
+                linear-gradient(335deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
+                linear-gradient(155deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px);
+            background-size: 100% 100%, 58px 58px, 58px 58px, 58px 58px, 58px 58px;
+            background-position: center, 0px 2px, 4px 35px, 29px 31px, 34px 6px;
             
             overflow-x: hidden;
         }
@@ -53,7 +55,6 @@
             height: auto;
             display: block;
             border-radius: 8px;
-            /* מסגרת עדינה לתמונות */
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
@@ -72,7 +73,7 @@
             font-size: 1.2rem;
             font-weight: bold;
             text-decoration: none;
-            border-radius: 4px; /* פינות פחות עגולות - יותר "אבן" */
+            border-radius: 4px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             border: 1px solid rgba(255,255,255,0.2);
@@ -81,7 +82,6 @@
             overflow: hidden;
         }
 
-        /* אפקט הברקה על הכפתור */
         .btn::after {
             content: '';
             position: absolute;
@@ -102,11 +102,10 @@
 
         /* --- HERO SECTION --- */
         header {
-            /* תמונת הרקע הכהה עם שכבה חומה-זהובה מעליה */
             background: linear-gradient(rgba(74, 59, 50, 0.75), rgba(74, 59, 50, 0.6)), url('./pics/17.jpeg'); 
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            background-attachment: fixed; /* שים לב: זה יבוטל במובייל */
             color: white;
             padding: 120px 0;
             text-align: center;
@@ -115,7 +114,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            border-bottom: 5px solid var(--primary-color); /* פס זהב בתחתית */
+            border-bottom: 5px solid var(--primary-color);
         }
 
         .hero-content h1 {
@@ -140,7 +139,7 @@
         /* --- מד התקדמות --- */
         .progress-container {
             background: rgba(62, 39, 35, 0.6);
-            border-radius: 8px; /* מרובע יותר */
+            border-radius: 8px;
             padding: 8px;
             max-width: 600px;
             margin: 0 auto 40px auto;
@@ -150,7 +149,7 @@
         }
 
         .progress-bar {
-            background: linear-gradient(90deg, #F1C40F, #B7950B); /* זהב מתכתי */
+            background: linear-gradient(90deg, #F1C40F, #B7950B);
             height: 24px;
             border-radius: 4px;
             width: 65%; 
@@ -159,7 +158,6 @@
             transition: width 1.5s ease-out;
         }
         
-        /* טקסטורה על הבר עצמו */
         .progress-bar::before {
             content: '';
             position: absolute;
@@ -186,7 +184,6 @@
             position: relative;
         }
         
-        /* הפרדה בין סקשנים עם קו עדין */
         section::after {
             content: '';
             position: absolute;
@@ -204,33 +201,35 @@
             color: var(--secondary-color);
             margin-bottom: 60px;
             font-weight: 700;
-            
-            /* השינוי: סידור בטור (פלקס) מונע חפיפה */
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px; /* רווח נקי בין הטקסט לקו */
+            gap: 10px;
         }
         
-        /* הקו הזהוב */
         .section-title::after {
             content: '';
             display: block;
-            width: 120px; /* רוחב הקו */
+            width: 120px;
             height: 2px;
             background-color: var(--primary-color);
             opacity: 0.6;
         }
 
-        /* היהלום / מגן דוד */
+        /* --- תיקון 3: מגן דוד הופך לסגול במובייל --- */
         .section-title::before {
-            content: '✡'; /* אפשר להחליף כאן ל- ♦✡ אם תרצה */
+            content: '✡';
             font-size: 1.5rem;
-            color: var(--primary-color);
-            order: 10; /* מוודא שזה מופיע אחרי הקו */
-            margin-top: -24px; /* מעלה את היהלום שיישב "על" הקו */
-            background-color: var(--stone-light); /* רקע בצבע הדף כדי להסתיר את הקו מאחוריו */
-            padding: 0 10px; /* רווח בצדדים כדי שהקו לא ייגע ביהלום */
+            color: var(--primary-color) !important; /* הוספת !important */
+            order: 10;
+            margin-top: -24px;
+            background-color: var(--stone-light);
+            padding: 0 10px;
+            
+            /* טריקים למניעת הפיכה לאימוג'י במובייל */
+            font-family: 'Heebo', sans-serif; 
+            font-variant-emoji: text;
+            -webkit-text-fill-color: var(--primary-color);
         }
 
         /* --- אנימציות --- */
@@ -246,7 +245,7 @@
             transform: none;
         }
 
-        /* --- הסיפור (כרטיס מעוצב) --- */
+        /* --- הסיפור --- */
         .story-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -260,19 +259,18 @@
             margin: 0 auto;
             box-shadow: 0 15px 30px rgba(0,0,0,0.15);
             border: 5px solid white;
-            outline: 1px solid var(--primary-color); /* פס זהב דק מסביב למסגרת */
+            outline: 1px solid var(--primary-color);
         }
 
         .story-text {
             font-size: 1.15rem;
             background: white;
             padding: 40px;
-            /* עיצוב כרטיס אבן/קלף */
             border: 1px solid #e0d0c0;
             box-shadow: 
-                0 0 0 4px #fff, /* מסגרת פנימית לבנה */
-                0 0 0 5px var(--primary-color), /* מסגרת דקה מוזהבת */
-                0 10px 20px rgba(0,0,0,0.1); /* צל */
+                0 0 0 4px #fff,
+                0 0 0 5px var(--primary-color),
+                0 10px 20px rgba(0,0,0,0.1);
             position: relative;
         }
 
@@ -287,7 +285,6 @@
         .rabbi-card {
             padding: 30px;
             background: #fff;
-            /* מסגרת עדינה כפולה */
             border: 1px solid #eaddcf;
             border-bottom: 4px solid var(--primary-color);
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
@@ -307,7 +304,7 @@
             object-fit: cover;
             margin: 0 auto 20px auto;
             border: 3px solid var(--primary-color);
-            padding: 3px; /* רווח בין תמונה למסגרת */
+            padding: 3px;
             background: white;
         }
 
@@ -360,7 +357,7 @@
             border-bottom: 3px solid var(--primary-color);
         }
 
-        /* --- עיצוב אזור התרומה החדש (סימטרי) --- */
+        /* --- תרומה --- */
         .action-buttons {
             display: flex;
             gap: 30px;
@@ -387,9 +384,7 @@
             border: 1px solid rgba(0,0,0,0.1);
         }
 
-        /* כפתור תרומה */
         .btn-donate-main {
-            background: var(--primary-color); /* צבע זהב */
             background: linear-gradient(135deg, #D4AF37, #B5952F);
             color: white;
             box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
@@ -402,7 +397,6 @@
             filter: brightness(1.1);
         }
 
-        /* כפתור גבאי */
         .btn-contact-gabbai {
             background-color: white;
             color: var(--secondary-color);
@@ -417,10 +411,10 @@
             color: var(--primary-dark);
         }
 
-        /* --- פס תורמים רץ (Ticker) --- */
+        /* --- טיקר --- */
         .donor-ticker-section {
             margin-top: 80px;
-            border-top: 2px dashed rgba(212, 175, 55, 0.3); /* קו מקווקוו עדין */
+            border-top: 2px dashed rgba(212, 175, 55, 0.3);
             padding-top: 30px;
             max-width: 900px;
             margin-left: auto;
@@ -438,10 +432,9 @@
             display: inline-block;
             padding: 0 20px;
             position: relative;
-            top: -42px; /* מעלה את הטקסט על הקו */
+            top: -42px;
         }
         
-        /* מרכז את הכותרת על הקו */
         .donor-ticker-section { text-align: center; }
 
         .ticker-wrap {
@@ -452,7 +445,7 @@
             border: 1px solid #eaddcf;
             box-shadow: inset 0 0 15px rgba(0,0,0,0.03);
             position: relative;
-            margin-top: -20px; /* תיקון מיקום בגלל הכותרת */
+            margin-top: -20px;
         }
         
         .ticker-wrap::before, .ticker-wrap::after {
@@ -500,6 +493,12 @@
 
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
+            /* --- תיקון 2: תמונת רקע נעלמת במובייל --- */
+            header {
+                background-attachment: scroll; /* ביטול אפקט הפרלקס במובייל */
+                min-height: 60vh; /* הקטנת הגובה במובייל */
+            }
+
             .hero-content h1 { font-size: 2.2rem; }
             .story-grid { grid-template-columns: 1fr; gap: 30px; }
             .sticky-mobile-cta { display: block; } 
@@ -527,7 +526,6 @@
             
             <div class="progress-container">
                 <div class="progress-text">מתחברים למערכת התרומות...</div>
-                
                 <div class="progress-bar" style="width: 2%;"></div> 
             </div>
 
@@ -612,19 +610,21 @@
             </div>
 
             <div class="donor-ticker-section">
-            <span class="ticker-title">✨ היו השותפים הראשונים!</span>
-            
-            <div class="ticker-wrap">
-                <div class="ticker-move">
-                    <div class="ticker-item">✨ זכות גדולה לקחת חלק בבניין הבית!</div>
-                    <div class="ticker-item">כל תרומה מקרבת אותנו ליעד</div>
-                    <!-- <div class="ticker-item">💳 התרומה מוכרת לצרכי מס (סעיף 46)</div> -->
-                    <div class="ticker-item">ניתן להקדיש תרומות לעילוי נשמה או לרפואה</div>
-                    <div class="ticker-item">✨ הצטרפו עכשיו למעגל השותפים</div>
+                <span class="ticker-title">✨ היו השותפים הראשונים!</span>
+                
+                <div class="ticker-wrap">
+                    <div class="ticker-move">
+                        <div class="ticker-item">✨ זכות גדולה לקחת חלק בבניין הבית!</div>
+                        <div class="ticker-item">כל תרומה מקרבת אותנו ליעד</div>
+                        <!-- <div class="ticker-item">💳 התרומה מוכרת לצרכי מס (סעיף 46)</div> -->
+                        <div class="ticker-item">ניתן להקדיש תרומות לעילוי נשמה או לרפואה</div>
+                        <div class="ticker-item">✨ הצטרפו עכשיו למעגל השותפים</div>
+                    </div>
                 </div>
+    
+                <a href="./donors.html" class="view-all-link">לצפייה בלוח התורמים המלא >></a>
             </div>
 
-            <a href="./donors.html" class="view-all-link">לצפייה בלוח התורמים המלא >></a>
         </div>
     </section>
 
@@ -638,7 +638,6 @@
     </div>
 
     <script>
-        // שימוש ב-Intersection Observer כדי לזהות מתי אלמנט נכנס למסך
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -646,21 +645,18 @@
                 }
             });
         }, {
-            threshold: 0.1 // הטריגר יופעל כש-10% מהאלמנט נראה
+            threshold: 0.1
         });
 
-        // הפעלת האובזרבר על כל האלמנטים עם המחלקה fade-in-section
         document.querySelectorAll('.fade-in-section').forEach((section) => {
             observer.observe(section);
         });
     </script>
 
-    <script>
-    // הכתובת לסקריפט שלך
+<script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwNAiWRRBOxju0OU3XZFcI0OL6HrENPAXLYVTSJYz6HBOhdIQQxqCOPlcoJl3C11HxK/exec'; 
 
     function updateUI(data) {
-        // --- עדכון בר התקדמות ---
         const progressBar = document.querySelector('.progress-bar');
         const progressText = document.querySelector('.progress-text');
 
@@ -670,7 +666,6 @@
             
             if (!isNaN(raised) && !isNaN(goal)) {
                 let percentage = (raised / goal) * 100;
-                // ויזואלית: תמיד נשאיר לפחות 2% כדי שהבר לא יראה שבור
                 if (percentage < 2) percentage = 2;
                 if (percentage > 100) percentage = 100;
 
@@ -679,7 +674,6 @@
                 const formattedRaised = raised.toLocaleString('he-IL');
                 const formattedGoal = goal.toLocaleString('he-IL');
                 
-                // אם הסכום הוא 0 או נמוך מאוד
                 if (raised === 0) {
                     progressText.innerText = `היעד: ${formattedGoal} ₪ - בואו להיות הראשונים!`;
                 } else {
@@ -688,24 +682,19 @@
             }
         }
 
-        // --- עדכון טיקר (רק אם יש תורמים אמיתיים) ---
         const tickerContainer = document.querySelector('.ticker-move');
         const tickerTitle = document.querySelector('.ticker-title');
         
-        // התנאי החשוב: אנחנו דורסים את משפטי ההשראה רק אם באמת חזרו תורמים מגוגל
         if (tickerContainer && data.donors && data.donors.length > 0) {
             
-            // בדיקה האם המידע השתנה כדי למנוע ריצוד
             const currentData = localStorage.getItem('lastDonorsTicker');
             const newData = JSON.stringify(data.donors);
 
             if (currentData !== newData) {
-                tickerContainer.innerHTML = ''; // מוחקים את משפטי ההשראה
+                tickerContainer.innerHTML = ''; 
                 
-                // משנים את הכותרת מעל הטיקר
                 if(tickerTitle) tickerTitle.innerText = "✨ תודות לתורמים האחרונים";
 
-                // מציגים 15 אחרונים
                 const recentDonors = data.donors.slice(0, 15);
                 recentDonors.forEach(donor => {
                     const item = document.createElement('div');
@@ -717,22 +706,18 @@
                 localStorage.setItem('lastDonorsTicker', newData);
             }
         }
-        // else: אם אין תורמים, אנחנו לא עושים כלום והמשתמש ממשיך לראות את משפטי ההשראה מה-HTML
     }
 
     async function fetchData() {
-        // 1. טעינה מהזיכרון למהירות שיא (אם קיים)
         const localData = localStorage.getItem('campaignData');
         if (localData) {
             updateUI(JSON.parse(localData));
         }
 
         try {
-            // 2. משיכה מגוגל
             const response = await fetch(API_URL);
             const data = await response.json();
             
-            // 3. שמירה ועדכון
             localStorage.setItem('campaignData', JSON.stringify(data));
             updateUI(data);
 
