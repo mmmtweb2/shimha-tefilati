@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לוח השותפים והתורמים | בית הכנסת שמעה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #C5A059; /* זהב ירושלמי */
+            --secondary-color: #4A3B32; /* חום אדמה */
+            --stone-bg: #F9F7F2;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: var(--stone-bg);
+            /* טקסטורת אבן עדינה */
+            background-image: radial-gradient(#d7ccc8 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--secondary-color);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* --- כותרת עליונה --- */
+        header {
+            background: linear-gradient(rgba(74, 59, 50, 0.9), rgba(74, 59, 50, 0.8)), url('./pics/17.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* --- אזור החיפוש --- */
+        .search-container {
+            max-width: 600px;
+            margin: -30px auto 40px auto; /* עולה על ההדר */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            outline: none;
+            font-family: 'Heebo', sans-serif;
+            text-align: center;
+        }
+
+        .search-box:focus {
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.3);
+        }
+
+        /* --- הגריד של התורמים --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        .donors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* עיצוב כרטיס תורם - סגנון לוחית זיכרון */
+        .donor-card {
+            background: white;
+            border: 1px solid #e0d0c0;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            
+            /* אפקט מסגרת פנימית */
+            outline: 1px solid white;
+            outline-offset: -6px;
+        }
+        
+        /* פס זהב עליון לכל כרטיס */
+        .donor-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 20px; right: 20px;
+            height: 4px;
+            background: var(--primary-color);
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .donor-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .donor-text {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        /* אייקון דקורטיבי קטן */
+        .decoration {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            opacity: 0.7;
+        }
+
+        /* --- אנימציית טעינה --- */
+        .loader {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* --- הודעה כשאין תוצאות --- */
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px;
+            color: #888;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .search-container { margin-top: -25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn">
+            <span>&#8594;</span> חזרה לדף הראשי
+        </a>
+        <h1>היכל השותפים</h1>
+        <p class="subtitle">מוקירים תודה לכל מי שלקח חלק בבניין הבית</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 חפשו שם או הקדשה...">
+    </div>
+
+    <div class="container">
+        <div id="loader" class="loader">טוען את רשימת התורמים...</div>
+        
+        <div id="donorsGrid" class="donors-grid">
+            </div>
+        
+        <div id="noResults" class="no-results">
+            לא נמצאו תוצאות התואמות לחיפוש שלך.
+        </div>
+    </div>
+<script>
+        // הכתובת של הסקריפט שלך
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwNAiWRRBOxju0OU3XZFcI0OL6HrENPAXLYVTSJYz6HBOhdIQQxqCOPlcoJl3C11HxK/exec'; 
+
+        let allDonors = []; // משתנה לשמירת כל התורמים לחיפוש מהיר
+
+        async function fetchDonors() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+
+                // שינוי: כאן הורדנו את החלק שמנסה לעדכן את בר ההתקדמות
+                // כי אין בר התקדמות בעמוד הזה.
+
+                if (data.donors) {
+                    allDonors = data.donors;
+                    renderDonors(allDonors);
+                } else {
+                    document.getElementById('loader').innerText = 'אין עדיין תורמים להצגה';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loader').innerText = 'שגיאה בטעינת הנתונים';
+            }
+        }
+
+        function renderDonors(donorsList) {
+            const grid = document.getElementById('donorsGrid');
+            const loader = document.getElementById('loader');
+            const noResults = document.getElementById('noResults');
+            
+            loader.style.display = 'none';
+            grid.innerHTML = ''; // ניקוי
+
+            if (donorsList.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            donorsList.forEach(donor => {
+                // יצירת הכרטיס
+                const card = document.createElement('div');
+                card.className = 'donor-card fade-in'; // אפקט הופעה
+                
+                // הוספת class לאנימציה ב-CSS (אופציונלי, אם הוגדר)
+                card.style.animation = "fadeIn 0.5s ease-in";
+
+                card.innerHTML = `
+                    <div class="decoration">♦</div>
+                    <div class="donor-name">${donor.name}</div>
+                    <div class="donor-text">${donor.text}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // פונקציית חיפוש
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            
+            const filtered = allDonors.filter(donor => 
+                donor.name.toLowerCase().includes(term) || 
+                donor.text.toLowerCase().includes(term)
+            );
+            
+            renderDonors(filtered);
+        });
+
+        // הפעלה בטעינת הדף
+        fetchDonors();
+    </script>
+
+</body>
+</html>
