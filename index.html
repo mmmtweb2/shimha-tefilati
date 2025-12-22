@@ -9,15 +9,11 @@
     <style>
         /* --- משתנים ועיצוב בסיסי --- */
         :root {
-            --primary-color: #C5A059; /* זהב ירושלמי עתיק */
+            --primary-color: #C5A059; 
             --primary-dark: #8C7335;
-            --secondary-color: #4A3B32; /* חום אדמה עמוק */
+            --secondary-color: #4A3B32; 
             --text-color: #3E2723; 
-            
-            /* תיקון 4: הכהיית רקע האבן */
-            --stone-light: #F6F2E6; /* מעט כהה יותר מהקודם */
-            --stone-shadow: #EBE0D0; /* גוון להצללות */
-            
+            --stone-light: #F6F2E6; 
             --cta-color: #D35400; 
         }
 
@@ -29,26 +25,18 @@
             line-height: 1.6;
             background-color: var(--stone-light);
             
-            /* --- תיקון 4: אפקט אבן ירושלמית משופר (יותר עומק) --- */
+            /* רקע אבן פשוט יותר לביצועים */
             background-image: 
-                /* שכבת וינייט עדינה לעומק */
-                radial-gradient(circle at center, transparent 50%, rgba(74, 59, 50, 0.05) 100%),
-                /* חיזוק הדוגמה הגיאומטרית (שקיפות 0.1 במקום 0.05) */
-                linear-gradient(335deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
-                linear-gradient(335deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(197, 160, 89, 0.1) 23px, transparent 23px);
-            background-size: 100% 100%, 58px 58px, 58px 58px, 58px 58px, 58px 58px;
-            background-position: center, 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+                radial-gradient(circle at center, transparent 50%, rgba(74, 59, 50, 0.03) 100%),
+                linear-gradient(335deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px),
+                linear-gradient(155deg, rgba(197, 160, 89, 0.05) 23px, transparent 23px);
+            background-size: 100% 100%, 58px 58px, 58px 58px;
+            background-position: center, 0px 2px, 4px 35px;
             
             overflow-x: hidden;
         }
 
-        h1, h2, h3 {
-            margin: 0 0 1rem 0;
-            line-height: 1.2;
-            color: var(--secondary-color);
-        }
+        h1, h2, h3 { margin: 0 0 1rem 0; line-height: 1.2; color: var(--secondary-color); }
 
         img {
             max-width: 100%;
@@ -58,13 +46,9 @@
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-        /* --- כפתורים כלליים --- */
+        /* --- כפתור Hero --- */
         .btn {
             display: inline-block;
             background: linear-gradient(135deg, var(--cta-color), #A04000);
@@ -74,38 +58,22 @@
             font-weight: bold;
             text-decoration: none;
             border-radius: 4px;
-            transition: all 0.3s ease;
+            transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             border: 1px solid rgba(255,255,255,0.2);
             cursor: pointer;
             position: relative;
             overflow: hidden;
         }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: 0.5s;
-        }
-
-        .btn:hover::after {
-            left: 100%;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
 
         /* --- HERO SECTION --- */
         header {
+            /* שים לב: וודא שהתמונה 17.jpeg מכווצת היטב! */
             background: linear-gradient(rgba(74, 59, 50, 0.75), rgba(74, 59, 50, 0.6)), url('./pics/17.jpeg'); 
             background-size: cover;
             background-position: center;
-            background-attachment: fixed; /* שים לב: זה יבוטל במובייל */
+            background-attachment: scroll; /* ביטול Fixed משפר ביצועי גלילה */
             color: white;
             padding: 120px 0;
             text-align: center;
@@ -123,7 +91,6 @@
             margin-bottom: 15px;
             color: #ffffff;
             text-shadow: 0 4px 10px rgba(0,0,0,0.7);
-            letter-spacing: 1px;
         }
 
         .hero-content h2 {
@@ -145,24 +112,14 @@
             margin: 0 auto 40px auto;
             border: 1px solid rgba(212, 175, 55, 0.5);
             position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
 
         .progress-bar {
             background: linear-gradient(90deg, #F1C40F, #B7950B);
             height: 24px;
             border-radius: 4px;
-            width: 65%; 
-            position: relative;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-            transition: width 1.5s ease-out;
-        }
-        
-        .progress-bar::before {
-            content: '';
-            position: absolute;
-            top:0; left:0; right:0; bottom:0;
-            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0, rgba(255,255,255,0.1) 10px, transparent 10px, transparent 20px);
+            width: 2%; /* התחלה נמוכה */
+            transition: width 1s ease-out;
         }
 
         .progress-text {
@@ -175,26 +132,11 @@
             font-weight: bold;
             font-size: 1.2rem;
             text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            letter-spacing: 0.5px;
         }
 
-        /* --- SECTIONS GENERAL --- */
-        section {
-            padding: 90px 0;
-            position: relative;
-        }
+        /* --- SECTIONS --- */
+        section { padding: 90px 0; position: relative; }
         
-        section::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 20%;
-            right: 20%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
-            opacity: 0.5;
-        }
-
         .section-title {
             text-align: center;
             font-size: 2.5rem;
@@ -208,313 +150,140 @@
         }
         
         .section-title::after {
-            content: '';
-            display: block;
-            width: 120px;
-            height: 2px;
-            background-color: var(--primary-color);
-            opacity: 0.6;
+            content: ''; display: block; width: 120px; height: 2px;
+            background-color: var(--primary-color); opacity: 0.6;
         }
 
-        /* --- תיקון 3: מגן דוד הופך לסגול במובייל --- */
-        /* --- תיקון סופי לאייקון מגן דוד --- */
         .section-title::before {
-            content: '✡';
-            font-size: 1.5rem;
-            
-            /* הטריק: הטקסט שקוף, הצל בצבע זהב */
-            color: transparent !important;
-            text-shadow: 0 0 0 var(--primary-color);
-            
-            order: 10;
-            margin-top: -24px;
-            background-color: var(--stone-light);
-            padding: 0 10px;
+            content: '✡'; font-size: 1.5rem; color: transparent !important;
+            text-shadow: 0 0 0 var(--primary-color); order: 10; margin-top: -24px;
+            background-color: var(--stone-light); padding: 0 10px;
         }
 
         /* --- אנימציות --- */
         .fade-in-section {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-            will-change: opacity, visibility;
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
         }
         
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: none;
-        }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
 
-        /* --- הסיפור --- */
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .story-img img {
-            max-width: 500px;
-            width: 100%;
-            margin: 0 auto;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-            border: 5px solid white;
-            outline: 1px solid var(--primary-color);
-        }
-
+        /* --- אלמנטים פנימיים --- */
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        
         .story-text {
-            font-size: 1.15rem;
-            background: white;
-            padding: 40px;
+            font-size: 1.15rem; background: white; padding: 40px;
             border: 1px solid #e0d0c0;
-            box-shadow: 
-                0 0 0 4px #fff,
-                0 0 0 5px var(--primary-color),
-                0 10px 20px rgba(0,0,0,0.1);
-            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
-        /* --- המורשת --- */
         .rabbis-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            text-align: center;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; text-align: center;
         }
 
         .rabbi-card {
-            padding: 30px;
-            background: #fff;
-            border: 1px solid #eaddcf;
+            padding: 30px; background: #fff; border: 1px solid #eaddcf;
             border-bottom: 4px solid var(--primary-color);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             transition: transform 0.3s;
         }
-        
-        .rabbi-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            background: #fffcf5;
-        }
+        .rabbi-card:hover { transform: translateY(-5px); }
 
         .rabbi-img {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 0 auto 20px auto;
-            border: 3px solid var(--primary-color);
-            padding: 3px;
-            background: white;
+            width: 160px; height: 160px; border-radius: 50%;
+            object-fit: cover; margin: 0 auto 20px auto;
+            border: 3px solid var(--primary-color); padding: 3px; background: white;
         }
 
-        /* --- חזון וגלריה --- */
-        .vision-main-img-container {
-            max-width: 800px;
-            margin: 0 auto 40px auto;
-            position: relative;
-        }
-
-        .vision-main-img-container img {
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            border: 5px solid white;
-            outline: 1px solid #ddd;
-        }
+        .vision-main-img-container { max-width: 800px; margin: 0 auto 40px auto; }
 
         .gallery-scroller {
-            display: flex;
-            overflow-x: auto;
-            gap: 25px;
-            padding: 20px 5px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
+            display: flex; overflow-x: auto; gap: 25px; padding: 20px 5px;
+            scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
         }
+        .gallery-item { flex: 0 0 80%; scroll-snap-align: center; }
+        .gallery-item img { width: 100%; height: 260px; object-fit: cover; border-bottom: 3px solid var(--primary-color); }
 
-        .gallery-scroller::-webkit-scrollbar {
-            height: 6px;
-        }
-        
-        .gallery-scroller::-webkit-scrollbar-thumb {
-            background: var(--primary-color);
-            border-radius: 3px;
-        }
-
-        .gallery-item {
-            flex: 0 0 80%;
-            scroll-snap-align: center;
-            transition: transform 0.3s;
-        }
-        
-        .gallery-item:hover {
-            transform: scale(1.02);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border-bottom: 3px solid var(--primary-color);
-        }
-
-        /* --- תרומה --- */
+        /* --- כפתורי אבני הבניין (גרסה קלה ומהירה) --- */
         .action-buttons {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap; 
-            margin-top: 30px;
+            display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;
         }
 
-        .action-btn {
-            flex: 1;
-            min-width: 280px;
-            max-width: 450px;
-            padding: 30px 20px;
-            font-size: 1.4rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            text-align: center;
-            border: 1px solid rgba(0,0,0,0.1);
+        .stone-btn {
+            flex: 1; min-width: 250px; max-width: 350px; position: relative;
+            padding: 25px 20px; font-size: 1.2rem; font-weight: 800;
+            text-align: center; text-decoration: none; color: #3E2723;
+            border-radius: 12px; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            
+            /* עיצוב אבן קל ללא SVG כבד */
+            background-color: #f0e6d2;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 8px),
+                linear-gradient(to bottom, #f7efe0, #e6dcb5);
+            
+            border: 1px solid #d4c5a9;
+            border-bottom: 6px solid #c5a059; 
+            box-shadow: 0 5px 10px rgba(62, 39, 35, 0.1);
+            
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            will-change: transform;
         }
 
-        .btn-donate-main {
-            background: linear-gradient(135deg, #D4AF37, #B5952F);
-            color: white;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-            border: 1px solid #997d26;
+        .stone-btn .icon { font-size: 1.8rem; margin-bottom: 5px; }
+
+        /* אפקט הברק */
+        .stone-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-25deg); transition: 0.5s;
         }
 
-        .btn-donate-main:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
-            filter: brightness(1.1);
+        .stone-btn:hover {
+            transform: translateY(-3px);
+            border-bottom: 8px solid #c5a059;
+            box-shadow: 0 15px 20px rgba(197, 160, 89, 0.2);
         }
-
-        .btn-contact-gabbai {
-            background-color: white;
-            color: var(--secondary-color);
-            border: 2px solid var(--primary-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-
-        .btn-contact-gabbai:hover {
-            background-color: #fcfbf8;
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            color: var(--primary-dark);
-        }
-
-        /* --- טיקר --- */
-        .donor-ticker-section {
-            margin-top: 80px;
-            border-top: 2px dashed rgba(212, 175, 55, 0.3);
-            padding-top: 30px;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .ticker-title {
-            font-size: 1.1rem;
-            color: var(--primary-dark);
-            font-weight: bold;
-            margin-bottom: 20px;
-            display: block;
-            text-align: center;
-            background: var(--stone-light);
-            display: inline-block;
-            padding: 0 20px;
-            position: relative;
-            top: -42px;
-        }
+        .stone-btn:hover::after { left: 150%; }
         
-        .donor-ticker-section { text-align: center; }
-
-        .ticker-wrap {
-            width: 100%;
-            overflow: hidden;
-            background-color: white;
-            padding: 15px 0;
-            border: 1px solid #eaddcf;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.03);
-            position: relative;
-            margin-top: -20px;
-        }
-        
-        .ticker-wrap::before, .ticker-wrap::after {
-            content: '';
-            position: absolute;
-            top: 0; bottom: 0; width: 80px;
-            z-index: 2;
-        }
-        .ticker-wrap::before { right: 0; background: linear-gradient(to left, var(--stone-light), transparent); }
-        .ticker-wrap::after { left: 0; background: linear-gradient(to right, var(--stone-light), transparent); }
-
-        .ticker-move {
-            display: inline-block;
-            white-space: nowrap;
-            animation: ticker 35s linear infinite;
+        .stone-btn:active {
+            transform: translateY(3px);
+            border-bottom: 2px solid #c5a059;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
         }
 
-        .ticker-item {
-            display: inline-block;
-            padding: 0 30px;
-            font-size: 1.1rem;
-            color: #666;
-            border-left: 1px solid #eee;
-        }
+        .btn-credit { border-top: 4px solid #D4AF37; }
+        .btn-bank { border-top: 4px solid #5D4037; }
+        .btn-contact { border-top: 4px solid #2E7D32; }
 
-        .ticker-item strong {
-            color: var(--secondary-color);
+        /* --- אזור פרטי בנק --- */
+        #bank-details {
+            display: none; background: white; padding: 30px; margin: 20px auto;
+            max-width: 600px; border-radius: 8px; border: 2px dashed #c5a059;
+            text-align: center; animation: slideDown 0.4s ease-out;
         }
+        .bank-row { font-size: 1.3rem; margin: 10px 0; color: #3E2723; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .bank-row strong { color: #c5a059; margin-left: 10px; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .view-all-link {
-            display: block;
-            text-align: center;
-            margin-top: 15px;
-            font-size: 0.9rem;
-            color: var(--primary-dark);
-            text-decoration: underline;
-            font-weight: 500;
-        }
-
-        @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(50%, 0, 0); }
-        }
-
+        /* --- טיקר מוסתר --- */
+        .donor-ticker-section { display: none !important; }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
-            /* --- תיקון 2: תמונת רקע נעלמת במובייל --- */
-            header {
-                background-attachment: scroll; /* ביטול אפקט הפרלקס במובייל */
-                min-height: 60vh; /* הקטנת הגובה במובייל */
-            }
-
+            header { min-height: 60vh; }
             .hero-content h1 { font-size: 2.2rem; }
             .story-grid { grid-template-columns: 1fr; gap: 30px; }
             .sticky-mobile-cta { display: block; } 
             body { padding-bottom: 80px; }
             .gallery-item { flex: 0 0 85%; }
             .vision-main-img-container { padding: 0 10px; }
-            
             .action-buttons { flex-direction: column; gap: 15px; }
-            .action-btn { width: 100%; box-sizing: border-box; min-width: auto; }
-            
+            .stone-btn { width: 100%; box-sizing: border-box; min-width: auto; }
             .story-text { padding: 25px; }
         }
-        
-        @media (min-width: 769px) {
-            .gallery-item { flex: 0 0 30%; }
-        }
+        @media (min-width: 769px) { .gallery-item { flex: 0 0 30%; } }
     </style>
 </head>
 <body>
@@ -526,7 +295,7 @@
             
             <div class="progress-container">
                 <div class="progress-text">מתחברים למערכת התרומות...</div>
-                <div class="progress-bar" style="width: 2%;"></div> 
+                <div class="progress-bar"></div> 
             </div>
 
             <a href="#donate" class="btn">אני רוצה להיות שותף בבנייה &larr;</a>
@@ -536,7 +305,7 @@
     <section id="story" class="fade-in-section">
         <div class="container story-grid">
             <div class="story-img">
-                <img src="./pics/12.jpg" alt="המקלט הישן">
+                <img src="./pics/12.jpg" alt="המקלט הישן" loading="lazy">
             </div>
             <div class="story-text">
                 <h2 class="section-title" style="text-align: right; margin-bottom: 20px; font-size: 2rem;">הכל התחיל מזרע של אמונה</h2>
@@ -552,12 +321,12 @@
             <h2 class="section-title">מגשימים את צוואתם</h2>
             <div class="rabbis-grid">
                 <div class="rabbi-card">
-                    <img src="./pics/14.jpeg" alt="הרב דן מרנצבך ז״ל" class="rabbi-img">
+                    <img src="./pics/14.jpeg" alt="הרב דן מרנצבך ז״ל" class="rabbi-img" loading="lazy">
                     <h3>הרב דן מרנצבך ז"ל</h3>
                     <p>מייסד המניין והקהילה, שמסר את נפשו על המקום הזה. הבית ייקרא על שמו ולזכרו.</p>
                 </div>
                 <div class="rabbi-card">
-                    <img src="./pics/13.jpeg" alt="הרב יורם אברג'ל זצ״ל" class="rabbi-img">
+                    <img src="./pics/13.jpeg" alt="הרב יורם אברג'ל זצ״ל" class="rabbi-img" loading="lazy">
                     <h3>הרב יורם אברג'ל ז"ל</h3>
                     <p>שברך ועודד את הקהילה בתחילת הדרך. אנו זוכים להגשים את חזונו.</p>
                 </div>
@@ -570,21 +339,21 @@
             <h2 class="section-title">סיור בבית החדש</h2>
             
             <div class="vision-main-img-container">
-                <img src="./pics/15.jpeg" alt="היכל התפילה המרכזי">
+                <img src="./pics/15.jpeg" alt="היכל התפילה המרכזי" loading="lazy">
                 <p style="text-align: center; margin-top: 15px; font-weight: 500; color: #666;">היכל תפילה מרווח ומפואר המכיל מאות מתפללים</p>
             </div>
 
             <div class="gallery-scroller">
                 <div class="gallery-item">
-                    <img src="./pics/19.jpeg" alt="עזרת נשים / כיתות">
+                    <img src="./pics/19.jpeg" alt="עזרת נשים / כיתות" loading="lazy">
                     <span>מבט מאחור</span>
                 </div>
                 <div class="gallery-item">
-                    <img src="./pics/18.jpeg" alt="חדר פעילות / לובי">
+                    <img src="./pics/18.jpeg" alt="חדר פעילות / לובי" loading="lazy">
                     <span>הכניסה הראשית</span>
                 </div>
                 <div class="gallery-item">
-                    <img src="./pics/16.jpeg" alt="זווית נוספת">
+                    <img src="./pics/16.jpeg" alt="זווית נוספת" loading="lazy">
                     <span>חזית הכניסה</span>
                 </div>
             </div>
@@ -600,30 +369,38 @@
             </p>
             
             <div class="action-buttons">
-                <a href="https://secure.cardcom.solutions/e/ywvzLacwOEO2er00U5N0Q" class="action-btn btn-donate-main">
-                    <span>💳</span> תרומה מאובטחת באשראי
+                <a href="https://secure.cardcom.solutions/e/ywvzLacwOEO2er00U5N0Q" class="stone-btn btn-credit">
+                    <span class="icon">💳</span>
+                    <span class="text">תרומה באשראי</span>
+                    <span style="font-size:0.8rem; font-weight:normal; opacity:0.8;">מאובטח ומיידי</span>
                 </a>
                 
-                <a href="https://wa.me/972537764045?text=שלום, אני רוצה לתרום הקדשה מיוחדת לבית הכנסת" target="_blank" class="action-btn btn-contact-gabbai">
-                    <span>💬</span> לתרומות מיוחדות והקדשות - צור קשר
+                <div onclick="toggleBankDetails()" class="stone-btn btn-bank">
+                    <span class="icon">🏛️</span>
+                    <span class="text">העברה בנקאית</span>
+                    <span style="font-size:0.8rem; font-weight:normal; opacity:0.8;">ללא עמלות</span>
+                </div>
+
+                <a href="https://wa.me/972537764045?text=שלום, אני רוצה לתרום הקדשה מיוחדת לבית הכנסת" target="_blank" class="stone-btn btn-contact">
+                    <span class="icon">💬</span>
+                    <span class="text">יצירת קשר</span>
+                    <span style="font-size:0.8rem; font-weight:normal; opacity:0.8;">הקדשות והנצחות</span>
                 </a>
             </div>
 
-            <div class="donor-ticker-section">
-                <span class="ticker-title">✨ היו השותפים הראשונים!</span>
-                
-                <div class="ticker-wrap">
-                    <div class="ticker-move">
-                        <div class="ticker-item">✨ זכות גדולה לקחת חלק בבניין הבית!</div>
-                        <div class="ticker-item">כל תרומה מקרבת אותנו ליעד</div>
-                        <!-- <div class="ticker-item">💳 התרומה מוכרת לצרכי מס (סעיף 46)</div> -->
-                        <div class="ticker-item">ניתן להקדיש תרומות לעילוי נשמה או לרפואה</div>
-                        <div class="ticker-item">✨ הצטרפו עכשיו למעגל השותפים</div>
-                    </div>
-                </div>
-    
-                <a href="./donors.html" class="view-all-link">לצפייה בלוח התורמים המלא >></a>
+            <div id="bank-details">
+                <h3 style="color:var(--primary-dark); margin-bottom:20px;">פרטי חשבון לתרומות</h3>
+                <div class="bank-row"><strong>שם המוטב:</strong> חיבת הארץ</div>
+                <div class="bank-row"><strong>בנק:</strong> מרכנתיל </div>
+                <div class="bank-row"><strong>סניף:</strong> 603</div>
+                <div class="bank-row"><strong>מספר חשבון:</strong> 7006561</div>
+                <p style="margin-top:20px; font-size:0.9rem; color:#666;">
+                    * לאחר ההעברה מומלץ לשלוח אסמכתא לגבאי בוואטסאפ לקבלת קבלה.
+                </p>
+                <button onclick="toggleBankDetails()" style="margin-top:15px; background:none; border:none; color:#999; text-decoration:underline; cursor:pointer;">סגור פרטים</button>
             </div>
+
+            <div class="donor-ticker-section"></div>
 
         </div>
     </section>
@@ -644,13 +421,21 @@
                     entry.target.classList.add('is-visible');
                 }
             });
-        }, {
-            threshold: 0.1
-        });
+        }, { threshold: 0.1 });
 
         document.querySelectorAll('.fade-in-section').forEach((section) => {
             observer.observe(section);
         });
+
+        function toggleBankDetails() {
+            const details = document.getElementById('bank-details');
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+            } else {
+                details.style.display = 'block';
+                details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
     </script>
 
 <script>
@@ -679,31 +464,6 @@
                 } else {
                     progressText.innerText = `גויסו ${formattedRaised} ₪ מתוך ${formattedGoal} ₪`;
                 }
-            }
-        }
-
-        const tickerContainer = document.querySelector('.ticker-move');
-        const tickerTitle = document.querySelector('.ticker-title');
-        
-        if (tickerContainer && data.donors && data.donors.length > 0) {
-            
-            const currentData = localStorage.getItem('lastDonorsTicker');
-            const newData = JSON.stringify(data.donors);
-
-            if (currentData !== newData) {
-                tickerContainer.innerHTML = ''; 
-                
-                if(tickerTitle) tickerTitle.innerText = "✨ תודות לתורמים האחרונים";
-
-                const recentDonors = data.donors.slice(0, 15);
-                recentDonors.forEach(donor => {
-                    const item = document.createElement('div');
-                    item.classList.add('ticker-item');
-                    item.innerHTML = `תודה ל<strong>${donor.name}</strong> ${donor.text}`;
-                    tickerContainer.appendChild(item);
-                });
-                
-                localStorage.setItem('lastDonorsTicker', newData);
             }
         }
     }
